@@ -9,13 +9,16 @@ recipe:
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | lower }}-${{ version }}.tar.gz
-  sha256: ccda58be9472f9ed1e1ddad5183c85c9c30e28ad45ddbf50d86a436ba85a0c27
+  # O4c 0.0.17.15rc0 snapshot with the reviewed RiftFloat fix.
+  url: https://github.com/oshaughnessy-junior/research-projects-RIT/archive/629299d45544a81a399fe1f9a43673fa403ae006.tar.gz
+  sha256: 377bb3e5e332b4131f69d32098fb598d20f6cc47294ebafd2242d7a1fa79245e
   patches:
     # remove extraneous data_files setting
     - remove_data_files.patch
     # https://git.ligo.org/rapidpe-rift/rift/-/merge_requests/56
     - scipy-116.patch
+    # Match the installed Python distribution metadata to the conda version.
+    - package-version.patch
 
 build:
   number: 0

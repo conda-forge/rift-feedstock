@@ -1,0 +1,7 @@
+--- a/setup.py
++++ b/setup.py
+@@ -38,3 +38,3 @@
+     name="RIFT",
+-    version="0.0.17.15rc0", # do not build on OSX machine, side effects
++    version="0.0.17.14", # do not build on OSX machine, side effects
+     author="Richard O'Shaughnessy",
