@@ -16,6 +16,10 @@ source:
     - remove_data_files.patch
     # https://git.ligo.org/rapidpe-rift/rift/-/merge_requests/56
     - scipy-116.patch
+    # Backport Asimov 0.8.1 build provenance (RIFT PR #266).
+    - asimov-081-build-provenance.patch
+    # NumPy on macOS ARM64 has longdouble without the float128 alias.
+    - waveform-event-time-longdouble.patch
 
 build:
   number: 0
