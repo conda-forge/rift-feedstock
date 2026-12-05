@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: RIFT
-  version: "0.0.17.13"
+  version: "0.0.17.14"
 
 recipe:
   name: ${{ name|lower }}
@@ -10,15 +10,19 @@ recipe:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | lower }}-${{ version }}.tar.gz
-  sha256: 865c6eab6c2738f93bc2ba10b278dc3e8ec554c3eec00fc9c10fc6bf59ae7c28
+  sha256: ccda58be9472f9ed1e1ddad5183c85c9c30e28ad45ddbf50d86a436ba85a0c27
   patches:
     # remove extraneous data_files setting
     - remove_data_files.patch
     # https://git.ligo.org/rapidpe-rift/rift/-/merge_requests/56
     - scipy-116.patch
+    # Backport Asimov 0.8.1 build provenance (RIFT PR #266).
+    - asimov-081-build-provenance.patch
+    # NumPy on macOS ARM64 has longdouble without the float128 alias.
+    - waveform-event-time-longdouble.patch
 
 build:
-  number: 2
+  number: 0
   skip:
     - not unix
 
