@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: RIFT
-  version: "0.0.17.15"
+  version: "0.0.17.16"
 
 recipe:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ recipe:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | lower }}-${{ version }}.tar.gz
-  sha256: 49219db1811a7c0314d7c1a10ec1885c84c77603e442b61efd339c83c3d8e77e
+  sha256: db4c0d1b1f4f47e28646c2d2ca9e95f977b11257b9873d1e2a027c04960e00ad
   patches:
     # remove extraneous data_files setting
     - remove_data_files.patch
